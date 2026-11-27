@@ -85,28 +85,6 @@
     animation:raysway 19s ease-in-out infinite alternate;
   }
   @keyframes raysway{from{transform:translateX(-1.6%)}to{transform:translateX(1.6%)}}
-  /* the street below: two people walking home under one umbrella */
-  .scene{
-    position:fixed;left:0;right:0;bottom:0;
-    height:min(52vh,420px);
-    z-index:1;pointer-events:none;opacity:.95;
-  }
-  .scene svg{display:block;width:100%;height:100%}
-  .rain{
-    position:fixed;left:0;right:0;bottom:0;
-    height:72vh;z-index:1;pointer-events:none;opacity:.4;
-    background-image:
-      repeating-linear-gradient(100deg, rgba(255,228,246,.6) 0 1px, rgba(255,228,246,0) 1px 9px),
-      repeating-linear-gradient(100deg, rgba(255,242,252,.32) 0 1px, rgba(255,242,252,0) 1px 16px);
-    background-size:70px 110px, 110px 170px;
-    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 42%);
-    mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 42%);
-    animation:rainfall 1.05s linear infinite;
-  }
-  @keyframes rainfall{
-    from{background-position:0 0, 0 0}
-    to{background-position:-19px 110px, -30px 170px}
-  }
   .vignette{
     position:fixed;inset:0;z-index:1;pointer-events:none;
     background:radial-gradient(116% 90% at 50% 46%, rgba(20,8,26,0) 38%, rgba(16,6,22,.62) 100%);
@@ -219,8 +197,8 @@
 
   .head{
     position:absolute;left:50%;top:50%;
-    width:var(--hs,31%);height:var(--hs,31%);
-    margin:calc(var(--hs,31%) / -2) 0 0 calc(var(--hs,31%) / -2);
+    width:var(--hs);height:var(--hs);
+    margin:calc(var(--hs) / -2) 0 0 calc(var(--hs) / -2);
     transition:transform 1.55s cubic-bezier(.22,.92,.22,1);
     will-change:transform;
   }
@@ -343,7 +321,7 @@
 
   @media (prefers-reduced-motion: reduce){
     .head,.card,.card > *,.burst,.sheath,.bow,.leaf{transition-duration:.25s !important;transition-delay:0s !important}
-    .drift,.drift i,.hint,.stage,.spark i,.bokeh span,.aura b,.far,.rays,.rain{animation:none}
+    .drift,.drift i,.hint,.stage,.spark i,.bokeh span,.aura b,.far,.rays{animation:none}
     .spark i{opacity:.6}
     .bokeh span{opacity:var(--o)}
   }
@@ -354,112 +332,6 @@
 <div class="aura" id="aura" aria-hidden="true"></div>
 <div id="far" aria-hidden="true"></div>
 <div class="rays" aria-hidden="true"></div>
-
-<div class="scene" aria-hidden="true">
-  <svg viewBox="0 0 1000 560" preserveAspectRatio="xMinYMax slice" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#3d1c45"/>
-        <stop offset=".55" stop-color="#250f2c"/>
-        <stop offset="1" stop-color="#150819"/>
-      </linearGradient>
-      <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffc79a" stop-opacity=".28"/>
-        <stop offset="1" stop-color="#ffc79a" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="poolrose" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffb3d6" stop-opacity=".26"/>
-        <stop offset="1" stop-color="#ffb3d6" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#2b1330" stop-opacity="1"/>
-        <stop offset=".65" stop-color="#2b1330" stop-opacity=".28"/>
-        <stop offset="1" stop-color="#2b1330" stop-opacity="0"/>
-      </linearGradient>
-      <filter id="wet" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur stdDeviation="3.2"/>
-      </filter>
-
-      <g id="couple">
-        <!-- the headlamp spilling onto the wet road ahead -->
-        <ellipse cx="380" cy="392" rx="92" ry="12" fill="#ffd79a" opacity=".15"/>
-
-        <!-- wheels -->
-        <circle cx="158" cy="370" r="27" fill="#190d1f"/>
-        <circle cx="158" cy="370" r="27" fill="none" stroke="#4b3356" stroke-width="2.5"/>
-        <circle cx="158" cy="370" r="8.5" fill="#55395f"/>
-        <circle cx="302" cy="370" r="27" fill="#190d1f"/>
-        <circle cx="302" cy="370" r="27" fill="none" stroke="#4b3356" stroke-width="2.5"/>
-        <circle cx="302" cy="370" r="8.5" fill="#55395f"/>
-
-        <!-- the scooter -->
-        <path d="M136 350 L 136 331 Q 136 320 150 318 L 210 318 L 210 352 Z" fill="#2c1b38"/>
-        <rect x="156" y="305" width="98" height="18" rx="9" fill="#1f1128"/>
-        <rect x="208" y="338" width="72" height="15" rx="6" fill="#2c1b38"/>
-        <path d="M278 352 L 278 336 C 278 318 284 300 294 286 L 312 291 C 304 307 300 322 300 338 L 300 352 Z" fill="#2c1b38"/>
-        <path d="M275 352 A 28 28 0 0 1 330 352" stroke="#1f1128" stroke-width="7" fill="none" stroke-linecap="round"/>
-        <path d="M297 287 L 327 279" stroke="#1f1128" stroke-width="7" stroke-linecap="round"/>
-        <ellipse cx="311" cy="299" rx="9" ry="7.5" fill="#ffe6ae"/>
-        <path d="M319 299 L 398 281 L 398 318 Z" fill="#ffe6ae" opacity=".13"/>
-
-        <!-- she rides behind, her poncho streaming back -->
-        <path d="M206 272 C 192 288 168 302 140 308 C 152 320 176 326 200 324 L 226 324 C 228 302 220 282 206 272 Z" fill="#eda0c2"/>
-        <path d="M206 272 C 214 290 218 304 218 324 L 226 324 C 228 302 220 282 206 272 Z" fill="#d97ca6" opacity=".5"/>
-        <ellipse cx="208" cy="258" rx="16" ry="15" fill="#eda0c2"/>
-        <ellipse cx="214" cy="258" rx="11" ry="13" fill="#d97ca6" opacity=".45"/>
-        <path d="M222 292 C 232 294 240 298 246 304" stroke="#eda0c2" stroke-width="9" stroke-linecap="round" fill="none"/>
-
-        <!-- he rides in front, poncho thrown over the handlebars -->
-        <path d="M236 262 C 256 262 268 274 275 289 C 283 305 293 301 301 293 L 307 305 C 295 319 277 321 269 311 L 269 332 L 214 332 C 212 304 219 276 236 262 Z" fill="#577e9b"/>
-        <path d="M252 268 C 263 284 268 306 268 332 L 214 332 C 212 304 219 276 236 262 Z" fill="#3d5c78" opacity=".42"/>
-        <ellipse cx="246" cy="250" rx="17" ry="16" fill="#577e9b"/>
-        <ellipse cx="252" cy="250" rx="12" ry="14" fill="#3d5c78" opacity=".45"/>
-
-        <!-- spray off the back wheel -->
-        <g stroke="#ffd9ee" stroke-opacity=".32" stroke-width="2" stroke-linecap="round" fill="none">
-          <path d="M126 378 q -13 -6 -24 -3"/>
-          <path d="M130 389 q -15 -1 -27 4"/>
-        </g>
-      </g>
-    </defs>
-
-    <!-- wet road -->
-    <rect x="0" y="396" width="1000" height="164" fill="url(#road)"/>
-    <rect x="0" y="394.5" width="1000" height="2" fill="#7a4878" opacity=".18"/>
-    <ellipse cx="250" cy="470" rx="230" ry="30" fill="url(#poolrose)"/>
-    <ellipse cx="700" cy="500" rx="300" ry="34" fill="url(#pool)"/>
-    <ellipse cx="880" cy="440" rx="120" ry="16" fill="url(#pool)"/>
-
-    <!-- their reflection in the road -->
-    <g transform="translate(0,792) scale(1,-1)" opacity=".2" filter="url(#wet)">
-      <g transform="translate(-20,71) scale(.82)"><use href="#couple"/></g>
-    </g>
-
-    <g transform="translate(-20,71) scale(.82)"><use href="#couple"/></g>
-
-    <!-- splashes at their feet -->
-    <g stroke="#ffd9ee" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round" fill="none">
-      <path d="M104 402 q7 -6 14 0"/>
-      <path d="M222 404 q7 -6 14 0"/>
-      <path d="M166 409 q6 -5 12 0"/>
-    </g>
-
-    <!-- a few bright streaks catching the light -->
-    <g stroke="#ffe6f6" stroke-opacity=".45" stroke-width="2" stroke-linecap="round">
-      <path d="M120 150 l -16 96"/>
-      <path d="M520 110 l -17 104"/>
-      <path d="M760 180 l -16 92"/>
-      <path d="M640 260 l -14 80"/>
-      <path d="M910 120 l -16 96"/>
-      <path d="M60 300 l -12 70"/>
-    </g>
-
-    <!-- mist melting the scene into the dusk -->
-    <rect x="0" y="0" width="1000" height="250" fill="url(#mist)"/>
-  </svg>
-</div>
-<div class="rain" aria-hidden="true"></div>
-
 <div class="vignette" aria-hidden="true"></div>
 <div class="frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <div class="bokeh" id="bokeh" aria-hidden="true"></div>
@@ -774,7 +646,6 @@
   }
 
   place();
-  requestAnimationFrame(place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 
   document.addEventListener('click', function(e){
